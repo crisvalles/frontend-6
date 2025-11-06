@@ -12,7 +12,12 @@ import { AsignacionRutasComponent } from './features/pages/ventas/asignacion-rut
 import { UsuarioListComponent } from './features/pages/usuario-list/usuario-list.component';
 import { PersonaListComponent } from './features/pages/persona-list/persona-list.component';
 import { RepartidorListComponent } from './features/pages/repartidor-list/repartidor-list.component';
-// Guards para standalone
+import { ProveedorListComponent } from './features/pages/proveedor-list/proveedor-list.component';
+import { PedidoProveedorListComponent } from './features/pages/pedido-proveedor-list/pedido-proveedor-list.component';
+import { CategoriaListComponent } from './features/pages/categoria-list/categoria-list.component';
+import { MarcaListComponent } from './features/pages/marca-list/marca-list.component';
+import { LoteListComponent } from './features/pages/lote-list/lote-list.component';
+import {MovimientoStockListComponent} from './features/pages/movimiento-stock-list/movimiento-stock-list.component';
 import { authGuard } from './guards/auth.guard';
 import { roleGuard } from './guards/role.guard';
 
@@ -85,6 +90,45 @@ export const routes: Routes = [
     component: PersonaListComponent,
     canActivate: [authGuard, roleGuard],
     data: { requiredModule: 'personas' ,expectedRoles: [1, 2] } // Admin y Vendedor
+  },
+  // Rutas de inventario
+
+  {
+    path: 'inventario/movimiento',
+    component: MovimientoStockListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: { requiredModule: 'inventario_movimiento', expectedRoles: [4] }
+  },
+  
+  {
+    path: 'lotes',
+    component: LoteListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: { requiredModule: 'lotes', expectedRoles: [4] }
+  },
+  {
+    path: 'proveedores',
+    component: ProveedorListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: { requiredModule: 'proveedores', expectedRoles: [4] }
+  },
+  {
+    path: 'pedidos-proveedor',
+    component: PedidoProveedorListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: { requiredModule: 'pedido_proveedor', expectedRoles: [4] }
+  },
+  {
+    path: 'categorias',
+    component: CategoriaListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: { requiredModule: 'categorias', expectedRoles: [4] }
+  },
+  {
+    path: 'marcas',
+    component: MarcaListComponent,
+    canActivate: [authGuard, roleGuard],
+    data: { requiredModule: 'marcas', expectedRoles: [4] }
   },
   { path: '**', redirectTo: '/login' }
 ];

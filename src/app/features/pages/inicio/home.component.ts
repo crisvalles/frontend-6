@@ -25,9 +25,10 @@ export class HomeComponent implements OnInit {
           const role = (user as any).id_rol ?? (user as any).role ?? 0;
           this.userRole = Number(role);
 
-          // Si el backend no envía 'modulos', asignar por rol
-          if ((user as any).modulos && Array.isArray((user as any).modulos)) {
-            this.modulosPermitidos = (user as any).modulos || [];
+          // Si el backend envía 'modulos' y tiene elementos, úsalos; si está vacío, usar fallback por rol
+          const modFromBackend = (user as any).modulos;
+          if (Array.isArray(modFromBackend) && modFromBackend.length > 0) {
+            this.modulosPermitidos = modFromBackend;
           } else {
             // Asignar módulos por rol
             switch (Number(role)) {
@@ -49,7 +50,8 @@ export class HomeComponent implements OnInit {
                 break;
               case 4: // Almacenero
                 this.modulosPermitidos = [
-                  'inventario', 'productos', 'inventario_movimiento', 'inventario_reportes'
+                  'inventario', 'productos', 'inventario_movimiento', 'inventario_reportes',
+                  'lotes', 'proveedores', 'pedido_proveedor', 'categorias', 'marcas'
                 ];
                 break;
               default:
@@ -168,6 +170,37 @@ goToRutas() {
       verReportes() {
     if (this.tieneAcceso('inventario_reportes')) {
       this.router.navigate(['/inventario/reportes']);
+    }
+  }
+
+  // Nuevos métodos para módulos de almacenero
+  goToLotes() {
+    if (this.tieneAcceso('lotes')) {
+      this.router.navigate(['/lotes']);
+    }
+  }
+
+  goToProveedores() {
+    if (this.tieneAcceso('proveedores')) {
+      this.router.navigate(['/proveedores']);
+    }
+  }
+
+  goPedidosProveedor() {
+    if (this.tieneAcceso('pedido_proveedor')) {
+      this.router.navigate(['/pedidos-proveedor']);
+    }
+  }
+
+  goCategorias() {
+    if (this.tieneAcceso('categorias')) {
+      this.router.navigate(['/categorias']);
+    }
+  }
+
+  goMarcas() {
+    if (this.tieneAcceso('marcas')) {
+      this.router.navigate(['/marcas']);
     }
   }
  

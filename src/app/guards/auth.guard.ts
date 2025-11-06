@@ -8,6 +8,14 @@ export const authGuard: CanActivateFn = (route, state) => {
   const authService = inject(AuthService);
   const router = inject(Router);
 
+  // DEBUG: mostrar estado rápido para entender por qué redirige
+  try {
+    const current = authService.getCurrentUser ? authService.getCurrentUser() : null;
+    console.log('authGuard: start check for', state.url, 'isLoggedIn=', authService.isLoggedIn(), 'token=', authService.getToken(), 'currentUser=', current);
+  } catch (e) {
+    console.warn('authGuard: debug log failed', e);
+  }
+
   // If already logged in -> allow
   if (authService.isLoggedIn()) return true;
 

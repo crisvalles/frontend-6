@@ -63,7 +63,9 @@ private checkAccessByRole(modulo: string, user: Usuario): boolean {
     case 3: // Repartidor
       return ['rutas_asignadas', 'entregas', 'historial_entregas'].includes(modulo);
     case 4: // Almacenero
-      return ['inventario', 'productos', 'inventario_movimiento', 'inventario_reportes'].includes(modulo);
+      // Añadimos módulos específicos de almacén: lotes, proveedores, pedidos a proveedor, categorías y marcas
+      return ['inventario', 'productos', 'inventario_movimiento', 'inventario_reportes',
+          'lotes', 'proveedores', 'pedido_proveedor', 'categorias', 'marcas'].includes(modulo);
     default:
       return false;
   }
@@ -276,7 +278,9 @@ private checkAccessByRole(modulo: string, user: Usuario): boolean {
   }
 
   isLoggedIn(): boolean {
-    return !!this.getToken() && !!this.currentUserSubject.value;
+    // Consider logged in if we have either a valid token or a current user in memory.
+    // Some flows may restore only the user object (e.g. after page restore), so accept either.
+    return !!this.currentUserSubject.value || !!this.getToken();
   }
 
   isAuthenticated(): boolean {
